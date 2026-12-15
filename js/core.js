@@ -197,7 +197,7 @@
   /* ---------------- impressão (documento em tela própria) ---------------- */
   /* opts: { paisagem: true } → A4 na horizontal, sem margem do navegador (a margem fica por conta do HTML);
      { margem: '15mm' } ajusta a margem da página. */
-  // Cabeçalho padrão dos documentos impressos (logo da UPA) e rodapé "Criado por ... | GIUS".
+  // Cabeçalho padrão dos documentos impressos (logo da unidade) e rodapé "Criado por ... | GIUS".
   UPA.cabecalho = function (titulo, sub) {
     const logo = new URL('img/logo-upa.png', location.href).href;
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #0B3A8C;padding-bottom:8px;margin-bottom:10px"><img src="${logo}" style="height:58px"><div style="text-align:right"><h2 style="margin:0;color:#0B3A8C">${UPA.esc(titulo)}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;

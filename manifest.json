@@ -1,7 +1,7 @@
 {
   "name": "GIUS | Colaboradores Unidade Demonstração",
   "short_name": "GIUS",
-  "description": "GIUS — Gestão Inteligente nas Unidades de Saúde | Colaboradores Unidade Demonstração — Prefeitura do Rio de Janeiro",
+  "description": "GIUS — Gestão Inteligente nas Unidades de Saúde | Colaboradores Unidade Demonstração",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

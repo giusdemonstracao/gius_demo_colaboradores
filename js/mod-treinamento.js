@@ -33,7 +33,7 @@
 
   /* Certificado: A4 na horizontal, margem de 1,5 cm (área útil 267 × 180 mm) */
   function certificado(t, r) {
-    const cod = 'UPA-' + String(r.id).padStart(5, '0') + '-' + String(r.treinamento_id).padStart(3, '0');
+    const cod = 'GIUS-' + String(r.id).padStart(5, '0') + '-' + String(r.treinamento_id).padStart(3, '0');
     U.imprimir(`<div style="position:relative;width:267mm;height:179mm;box-sizing:border-box;overflow:hidden;page-break-inside:avoid;break-inside:avoid;font-family:Georgia,'Times New Roman',serif;color:#0B3A8C;
         background:radial-gradient(ellipse at 50% 42%,#FFFFFF 0,#FFFDF4 55%,#FBF3DC 100%)">
       <div style="position:absolute;inset:0;border:3.2mm solid transparent;border-image:linear-gradient(135deg,#7A5A12,#E9C95F 22%,#FFF3B8 40%,#C9972B 62%,#F0D36E 80%,#6E500E) 1"></div>
