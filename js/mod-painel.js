@@ -24,6 +24,16 @@
     el.querySelector('#ad-xls').onclick = () => U.baixarCsv('quem_nao_entrou.csv', ['Matrícula', 'Nome', 'Função'], p.map(x => [x.matricula, x.nome, x.funcao]));
   }
 
+  const CAMPOS_AD = { assunto: 'Assunto', status: 'Situação', tipo: 'Tipo', quantidade: 'Quantidade', insumo: 'Insumo', setor: 'Setor', prioridade: 'Prioridade', situacao: 'Situação', descricao: 'Descrição', parecer: 'Parecer', responsavel: 'Responsável', titulo: 'Título', versao: 'Versão', paciente: 'Paciente', leito: 'Leito', protocolo: 'Protocolo', providencia: 'Providência', prazo: 'Prazo' };
+  const fmtAD = v => v === undefined || v === null || v === '' ? '<i>vazio</i>' : esc(typeof v === 'object' ? JSON.stringify(v) : String(v));
+  const antesDepois = a => {
+    if (a.acao === 'insert') return '<span class="ajuda">Registro criado</span>';
+    if (a.acao === 'delete') return '<span class="ajuda">Registro excluído</span>';
+    if (!a.antes && !a.depois) return '<span class="ajuda">—</span>';
+    const ch = [], A = a.antes || {}, D = a.depois || {};
+    new Set([...Object.keys(A), ...Object.keys(D)]).forEach(k => { if (JSON.stringify(A[k]) !== JSON.stringify(D[k])) ch.push(`<div><b>${esc(CAMPOS_AD[k] || k.replace(/_/g, ' '))}:</b> ${fmtAD(A[k])} → ${fmtAD(D[k])}</div>`); });
+    return ch.length ? ch.join('') : '<span class="ajuda">—</span>';
+  };
   async function registro(el) {
     let tipo = '', tabela = '', busca = '';
     const dados = await U.db(window.sb.from('auditoria').select('*').order('em', { ascending: false }).limit(500));
@@ -34,7 +44,7 @@
         <select id="au-m" style="padding:9px;border:1.5px solid var(--gray-200);border-radius:6px"><option value="">Todos os módulos</option>${Object.entries(TABELAS).map(([k, v]) => `<option value="${k}"${tabela === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
         <input id="au-b" placeholder="Nome ou matrícula" value="${esc(busca)}" style="padding:9px;border:1.5px solid var(--gray-200);border-radius:6px"><span class="ajuda">${f.length} registro(s) · últimos 500</span><span class="espaco"></span>
         <button class="btn btn-ghost" id="au-xls"><i class="fas fa-file-excel"></i> Excel</button></div>
-        <div class="cx">${f.length ? `<table class="tb"><thead><tr><th style="width:150px">Quando</th><th>Quem</th><th>O que fez</th><th>Onde</th></tr></thead><tbody>${f.slice(0, 200).map(a => `<tr><td>${U.fmtDH(a.em)}</td><td>${esc(a.usuario_nome || 'sistema')}${a.usuario_matricula ? ' <span class="ajuda">· ' + esc(a.usuario_matricula) + '</span>' : ''}</td><td>${esc(ACOES[a.acao] || a.acao)}</td><td>${a.tabela ? esc(TABELAS[a.tabela] || a.tabela) + (a.registro ? ' <span class="ajuda">#' + esc(String(a.registro).slice(0, 8)) + '</span>' : '') : '—'}</td></tr>`).join('')}</tbody></table>${f.length > 200 ? '<div class="ajuda">Mostrando 200; use o Excel para ver todos.</div>' : ''}` : '<div class="vazio">Nada registrado com esse filtro.</div>'}</div>`;
+        <div class="cx">${f.length ? `<table class="tb"><thead><tr><th style="width:150px">Quando</th><th>Quem</th><th>O que fez</th><th>Onde</th><th>Antes → depois</th></tr></thead><tbody>${f.slice(0, 200).map(a => `<tr><td>${U.fmtDH(a.em)}</td><td>${esc(a.usuario_nome || 'sistema')}${a.usuario_matricula ? ' <span class="ajuda">· ' + esc(a.usuario_matricula) + '</span>' : ''}</td><td>${esc(ACOES[a.acao] || a.acao)}</td><td>${a.tabela ? esc(TABELAS[a.tabela] || a.tabela) + (a.registro ? ' <span class="ajuda">#' + esc(String(a.registro).slice(0, 8)) + '</span>' : '') : '—'}</td><td>${a.tipo === 'acao' ? antesDepois(a) : '—'}</td></tr>`).join('')}</tbody></table>${f.length > 200 ? '<div class="ajuda">Mostrando 200; use o Excel para ver todos.</div>' : ''}` : '<div class="vazio">Nada registrado com esse filtro.</div>'}</div>`;
       el.querySelector('#au-t').onchange = e => { tipo = e.target.value; desenhar(); };
       el.querySelector('#au-m').onchange = e => { tabela = e.target.value; desenhar(); };
       const b = el.querySelector('#au-b'); b.onchange = e => { busca = e.target.value.trim().toLowerCase(); desenhar(); };
